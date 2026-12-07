@@ -24,7 +24,7 @@ if [ -r "$marker" ]; then
   fi
 fi
 
-if { /sbin/ping -c 2 -t 2 -o -q "$host"; } >/dev/null 2>&1; then
+if { /sbin/ping -c 1 -t 2 -q "$host"; } >/dev/null 2>&1; then
   rm -f "$marker"
   exit 1
 fi
