@@ -10,14 +10,14 @@
 # and notarized release bundle.
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "airband";
-  version = "1.1.0";
+  version = "1.3.0";
 
   # Tangled names each release artifact by an opaque id. The update feed at
   # https://kaeden.codes/apps/airband/appcast.xml lists the id for each version.
   src = fetchurl {
-    url = "https://tangled.org/kaeden.codes/airband/artifacts/3n3unn3gdfsb4";
+    url = "https://tangled.org/kaeden.codes/airband/artifacts/3n44lyezqosb4";
     name = "Airband-${finalAttrs.version}.dmg";
-    hash = "sha256-BiSw3v+eGFCVITjuNhggDsL3wSELBhRbryf/HXeM3jg=";
+    hash = "sha256-r6+FWBGpm86csce8F0NgtmTBgIInBiHRVDNg09nNFgc=";
   };
 
   nativeBuildInputs = [ _7zz ];
