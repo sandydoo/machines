@@ -55,6 +55,12 @@
     extra-experimental-features = cgroups
   '';
 
+  # Keep memory free for SSH and Tailscale during large builds.
+  systemd.services.nix-daemon.serviceConfig = {
+    MemoryHigh = "5G";
+    MemoryMax = "6G";
+  };
+
   # Serve the store as a binary cache
   services.nix-serve = {
     enable = false;
