@@ -59,9 +59,14 @@
   '';
 
   # Keep memory free for SSH and Tailscale during large builds.
+  # MemoryMax does not limit swap. Without MemorySwapMax, builds fill the swapfile and the VM stalls on disk I/O.
+  # oomd kills the build cgroup with the most pressure before the stall spreads.
   systemd.services.nix-daemon.serviceConfig = {
     MemoryHigh = "5G";
     MemoryMax = "6G";
+    MemorySwapMax = "1G";
+    ManagedOOMMemoryPressure = "kill";
+    ManagedOOMMemoryPressureLimit = "50%";
   };
 
   # Serve the store as a binary cache
