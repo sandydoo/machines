@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ inputs, ... }:
 
 {
   imports = [
@@ -39,9 +39,6 @@
   # Return freed blocks to the dynamic VHDX on the Hyper-V host.
   services.fstrim.enable = true;
 
-  virtualisation.libvirtd.enable = true;
-  programs.dconf.enable = true;
-
   nix.settings = {
     auto-allocate-uids = true;
     use-cgroups = true;
@@ -74,9 +71,4 @@
     enable = false;
     secretKeyFile = "/var/cache-priv-key.pem";
   };
-
-  environment.systemPackages = with pkgs; [
-    # VM
-    virt-manager
-  ];
 }

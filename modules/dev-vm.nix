@@ -6,9 +6,4 @@
     ./common.nix
     ./remote-builder.nix
   ];
-
-  virtualisation.libvirtd.allowedBridges = [
-    "br0"
-    "virbr0"
-  ];
 }
