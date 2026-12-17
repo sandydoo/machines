@@ -36,6 +36,9 @@
   # Allow ssh-ing via tailscale
   services.tailscale.extraSetFlags = [ "--ssh" ];
 
+  # Return freed blocks to the dynamic VHDX on the Hyper-V host.
+  services.fstrim.enable = true;
+
   virtualisation.libvirtd.enable = true;
   programs.dconf.enable = true;
 
