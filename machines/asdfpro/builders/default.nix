@@ -73,7 +73,7 @@ in
       sshKey = "/etc/nix/builder_ed25519";
       # ssh-keyscan -t ed25519 <HOSTNAME> | grep "ssh-ed25519" | cut -d' ' -f2,3 | tr -d '\n' | base64 -w0
       publicHostKey = "c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUxibjJJV0J6cFNJazhoSmZIKy9LdXprdVVrekFxYVRoZ2F3SWx1MHFGTlU=";
-      maxJobs = 4;
+      maxJobs = 2;
       protocol = "ssh-ng";
       speedFactor = 2;
       supportedFeatures = [
