@@ -1,9 +1,8 @@
-{ config, unstable, ... }:
+{ config, ... }:
 
 {
   services.tailscale = {
     enable = true;
-    package = unstable.tailscale;
   };
 
   networking.firewall = {

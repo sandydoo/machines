@@ -18,8 +18,6 @@ let
   isDarwin = system == "aarch64-darwin";
   isLinux = !isDarwin;
 
-  nixpkgsInput = if isDarwin then inputs.nixpkgs-darwin else inputs.nixpkgs;
-
   nixpkgsPatches = import ../patches/nixpkgs.nix {
     inherit (inputs.nixpkgs.legacyPackages.${system}) fetchpatch;
   };
@@ -29,29 +27,17 @@ let
 
   patchedNixpkgs =
     if allPatches == [ ] then
-      nixpkgsInput
+      inputs.nixpkgs
     else
       inputs.nixpkgs.legacyPackages.${system}.applyPatches {
         name = "nixpkgs-patched";
-        src = nixpkgsInput;
+        src = inputs.nixpkgs;
         patches = allPatches;
       };
-
-  unstable = import inputs.nixpkgs-unstable {
-    inherit system;
-    config.allowUnfree = true;
-    config.allowBroken = true;
-    overlays = [
-      inputs.neovim-nightly.overlays.default
-      inputs.claude-code.overlays.default
-      inputs.codex-cli.overlays.default
-    ];
-  };
 
   specialArgs = inputs // {
     inherit
       inputs
-      unstable
       isDarwin
       isLinux
       user
@@ -89,10 +75,8 @@ if isDarwin then
       {
         nixpkgs.source = patchedNixpkgs;
         nixpkgs.overlays = [
-          (_: _: {
-            inherit unstable;
-            latest = unstable;
-          })
+          inputs.claude-code.overlays.default
+          inputs.codex-cli.overlays.default
           overlays.default
           overlays.darwin
         ];

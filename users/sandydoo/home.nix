@@ -29,19 +29,19 @@
     # lazy.nvim builds rocks against Lua 5.1, the version that Neovim embeds.
     lua5_1
     lua51Packages.luarocks
-    latest.lua-language-server
+    lua-language-server
 
     # To auto-install tree-sitter parsers
-    latest.tree-sitter
+    tree-sitter
     gnumake # To build telescope-fzf
 
     # Terminal
     vivid # Set terminal colors with LS_COLORS
 
     # AI
-    latest.amp-cli
-    latest.claude-code
-    latest.codex
+    amp-cli
+    claude-code
+    codex
     oh-my-pi
 
     herdr
@@ -145,7 +145,7 @@
 
     # JSON
     # https://github.com/NixOS/nixpkgs/issues/335533
-    latest.vscode-langservers-extracted
+    vscode-langservers-extracted
 
     # Image manipulation
     imagemagick

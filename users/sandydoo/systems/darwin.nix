@@ -1,6 +1,5 @@
 {
   pkgs,
-  unstable,
   lib,
   ...
 }:
@@ -37,7 +36,7 @@ in
     pkgs.openssh # Apple's OpenSSH does not read ssh-mldsa44-ed25519 keys
 
     # Apple containers
-    unstable.container
+    pkgs.container
   ];
 
   home.file.".hammerspoon/init.lua" = {

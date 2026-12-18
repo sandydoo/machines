@@ -23,11 +23,6 @@ final: prev: {
     # Cargo's rusqlite dependency links against the system SQLite library.
     buildInputs = (old.buildInputs or [ ]) ++ [ final.sqlite ];
   });
-  latest = prev.latest.extend (
-    latestFinal: latestPrev: {
-      opencode = fixOpencode latestFinal latestPrev.opencode;
-    }
-  );
   opencode = fixOpencode final prev.opencode;
   xdr-boost = final.callPackage ../pkgs/xdr-boost { };
 }

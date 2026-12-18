@@ -3,8 +3,6 @@
   inputs,
   pkgs,
   lib,
-  unstable,
-  stable,
   isLinux,
   user,
   ...
@@ -64,8 +62,6 @@
   nix.registry = {
     # Stable: pinned stable channel
     stable.flake = inputs.nixpkgs;
-    # Latest: pinned unstable channel
-    latest.flake = inputs.nixpkgs-unstable;
     # Nightly: unpinned unstable
     nightly.to = {
       owner = "NixOS";
@@ -76,7 +72,6 @@
   };
   nix.nixPath = [
     "stable=flake:stable"
-    "latest=flake:latest"
   ];
 
   # Allow proprietary packages.
@@ -84,7 +79,8 @@
   nixpkgs.config.allowBroken = true;
   nixpkgs.config.allowUnsupported = true;
   nixpkgs.overlays = [
-    (final: prev: { latest = unstable; })
+    inputs.claude-code.overlays.default
+    inputs.codex-cli.overlays.default
     (import "${inputs.self}/overlays")
   ];
 
