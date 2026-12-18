@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  inputs,
   user,
   ...
 }:
@@ -15,6 +14,7 @@ let
 in
 {
   imports = [
+    ../../modules/nix.nix
     ./builders
     ./defaults.nix
   ];
@@ -55,47 +55,21 @@ in
     tempDir = "/tmp";
   };
 
-  nix.package = pkgs.nixVersions.latest;
-
-  # Stable: pinned stable channel
-  # nix.registry.nixpkgs.flake = nixpkgs;
-  nix.registry.stable.flake = inputs.nixpkgs;
-  # Nightly: unpinned unstable
-  nix.registry.nightly.to = {
-    owner = "NixOS";
-    ref = "nixpkgs-unstable";
-    repo = "nixpkgs";
-    type = "github";
-  };
   # Only for legacy channel stuff, i.e. <nixpkgs>
   nix.nixPath = [
     "nixpkgs=${config.nix.registry.stable.flake}"
     "stable=${config.nix.registry.stable.flake}"
   ];
 
-  # Periodically run the store optimizer.
-  # auto-optimise-store is known to corrupt the store.
-  nix.optimise.automatic = true;
-
-  # Enable garbage collection.
-  nix.gc = {
-    automatic = true;
-    interval = {
-      Weekday = 1;
-      Hour = 0;
-      Minute = 0;
-    };
-    options = "--delete-older-than 30d";
+  nix.gc.interval = {
+    Weekday = 1;
+    Hour = 0;
+    Minute = 0;
   };
 
   nix.extraOptions = ''
     darwin-log-sandbox-violations = true # Log sandbox violations to /var/log/nix/sandbox.log
-    experimental-features = nix-command flakes configurable-impure-env
-    http-connections = 75 # This also controls the thread pool size when querying caches
-    keep-derivations = false
-    keep-outputs = false
-    log-lines = 50 # Number of lines to show when builds fail
-    warn-dirty = false # Don't warn about dirty git trees
+    extra-experimental-features = configurable-impure-env
     # Pass custom certs to the daemon
     # ssl-cert-file = /etc/nix/macos-keychain.crt
   '';
@@ -107,19 +81,6 @@ in
   # Try enabling sandboxing on macOS.
   # nix.settings.sandbox = "relaxed";
   nix.settings.sandbox = false;
-
-  nix.settings.connect-timeout = 1;
-
-  nix.settings.trusted-users = [ "${user}" ];
-  nix.settings.substituters = [
-    "https://nix-community.cachix.org?priority=41"
-  ];
-  nix.settings.trusted-public-keys = [
-    "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-  ];
-
-  nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.allowBroken = true;
 
   # Remote shells do not inherit the GUI login's SSH agent socket.
   environment.extraInit = sshAgentShellInit;

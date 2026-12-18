@@ -9,7 +9,10 @@
 }:
 
 {
-  imports = [ ./rex.nix ];
+  imports = [
+    ./nix.nix
+    ./rex.nix
+  ];
 
   boot.loader.timeout = 2;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -53,30 +56,14 @@
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
-  nix.package = pkgs.nixVersions.latest;
-
   # Disable channels entirely.
   # Requires removing all the channel files and symlinks manually.
   # nix.channel.enable = false;
 
-  nix.registry = {
-    # Stable: pinned stable channel
-    stable.flake = inputs.nixpkgs;
-    # Nightly: unpinned unstable
-    nightly.to = {
-      owner = "NixOS";
-      ref = "nixpkgs-unstable";
-      repo = "nixpkgs";
-      type = "github";
-    };
-  };
   nix.nixPath = [
     "stable=flake:stable"
   ];
 
-  # Allow proprietary packages.
-  nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.allowBroken = true;
   nixpkgs.config.allowUnsupported = true;
   nixpkgs.overlays = [
     inputs.claude-code.overlays.default
@@ -84,37 +71,14 @@
     (import "${inputs.self}/overlays")
   ];
 
-  nix.settings.trusted-users = [ "sandydoo" ];
-  nix.settings.substituters = [
-    "https://nix-community.cachix.org?priority=41"
-  ];
-  nix.settings.trusted-public-keys = [
-    "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-  ];
-
   nix.settings.max-jobs = lib.mkDefault "auto";
 
   nix.extraOptions = ''
-    always-allow-substitutes = true
-    connect-timeout = 5
-    extra-experimental-features = nix-command flakes auto-allocate-uids
-    keep-derivations = false
-    keep-outputs = false
-    log-lines = 30
+    extra-experimental-features = auto-allocate-uids
     min-free = ${toString (1024 * 1024 * 1024)}
-    show-trace = true
-    warn-dirty = false
   '';
 
-  # Periodically run the store optimizer.
-  # auto-optimise-store is known to corrupt the store.
-  nix.optimise.automatic = true;
-
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 30d";
-  };
+  nix.gc.dates = "weekly";
 
   users.mutableUsers = false;
 
