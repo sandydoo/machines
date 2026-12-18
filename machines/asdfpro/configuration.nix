@@ -47,7 +47,6 @@ in
     XDG_DATA_DIRS = [ "$GHOSTTY_SHELL_INTEGRATION_XDG_DIR" ];
   };
 
-  # Auto upgrade nix package and the daemon service.
   services.nix-daemon = {
     logFile = "/var/log/nix-daemon.log";
     tempDir = "/tmp";
