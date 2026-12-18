@@ -52,13 +52,5 @@ in
     '';
   };
 
-  home.sessionVariables = {
-    VOLTA_HOME = "$HOME/.volta";
-  };
-
-  home.sessionPath = [
-    "$VOLTA_HOME/bin"
-  ];
-
   home.stateVersion = "24.11";
 }

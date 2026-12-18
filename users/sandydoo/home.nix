@@ -52,7 +52,6 @@
     # pi-coding-agent's lib/node_modules.
     (lib.hiPrio typescript)
     typescript-language-server
-    volta
 
     # Nix
     nil # Nix language server
