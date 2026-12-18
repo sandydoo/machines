@@ -146,9 +146,6 @@ in
     set -x PINENTRY_USER_DATA "USE_MAC=1"
   '';
 
-  # Support projects that use lorri
-  services.lorri.enable = true;
-
   security.pam.services.sudo_local = {
     touchIdAuth = true;
     reattach = true;
