@@ -14,7 +14,10 @@ let
   '';
 in
 {
-  imports = [ ./builders ];
+  imports = [
+    ./builders
+    ./defaults.nix
+  ];
 
   users.users.${user} = {
     home = "/Users/${user}";
