@@ -6,6 +6,10 @@
 }:
 
 let
+  sshAdd = pkgs.writeShellApplication {
+    name = "ssh-add-start";
+    text = builtins.readFile ./ssh-add.sh;
+  };
   sshAgentShellInit = ''
     if [ ! -S "''${SSH_AUTH_SOCK:-}" ] && [ -S "$HOME/.ssh/agent.sock" ]; then
       export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
@@ -112,15 +116,12 @@ in
 
   launchd.user.agents = {
     "ssh-add" = {
-      script = ''
-        # Publish a stable path to the existing macOS agent at each GUI login.
-        if [ -S "''${SSH_AUTH_SOCK:-}" ]; then
-          /bin/mkdir -p "$HOME/.ssh"
-          /bin/ln -sfn "$SSH_AUTH_SOCK" "$HOME/.ssh/agent.sock"
-        fi
-        /usr/bin/ssh-add --apple-load-keychain --apple-use-keychain
-      '';
-      serviceConfig.RunAtLoad = true;
+      serviceConfig = {
+        ProgramArguments = [ "${sshAdd}/bin/ssh-add-start" ];
+        RunAtLoad = true;
+        StandardOutPath = "/Users/${user}/.ssh/ssh-add.log";
+        StandardErrorPath = "/Users/${user}/.ssh/ssh-add.log";
+      };
     };
     "xdr-boost" = {
       serviceConfig = {
