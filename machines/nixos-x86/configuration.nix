@@ -42,7 +42,7 @@
   nix.settings = {
     auto-allocate-uids = true;
     use-cgroups = true;
-    cores = 2;
+    cores = 4;
     max-jobs = 2;
     system-features = [
       "big-parallel"
@@ -59,8 +59,8 @@
   # MemoryMax does not limit swap. Without MemorySwapMax, builds fill the swapfile and the VM stalls on disk I/O.
   # oomd kills the build cgroup with the most pressure before the stall spreads.
   systemd.services.nix-daemon.serviceConfig = {
-    MemoryHigh = "5G";
-    MemoryMax = "6G";
+    MemoryHigh = "7G";
+    MemoryMax = "8G";
     MemorySwapMax = "1G";
     ManagedOOMMemoryPressure = "kill";
     ManagedOOMMemoryPressureLimit = "50%";
