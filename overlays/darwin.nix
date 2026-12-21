@@ -25,4 +25,6 @@ final: prev: {
   });
   opencode = fixOpencode final prev.opencode;
   xdr-boost = final.callPackage ../pkgs/xdr-boost { };
+  splash = final.callPackage ../pkgs/splash { };
+  splash-app = final.callPackage ../pkgs/splash-app { };
 }

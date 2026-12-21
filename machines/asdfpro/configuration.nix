@@ -32,6 +32,10 @@ in
 
   environment.systemPackages = with pkgs; [
     anki-bin
+
+    # Local inference engine (macOS 26.4+).
+    splash
+    splash-app
   ];
 
   services.blackhole.enable = true;
