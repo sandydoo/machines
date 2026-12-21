@@ -32,7 +32,6 @@ in
     ffmpeg
     pkgs.chromaprint # fpcalc audio fingerprinting CLI
     pkgs.macmon # Monitor macOS system stats
-    pkgs.xdr-boost # Boost XDR display brightness to 1600 nits
 
     # Apple containers
     pkgs.container

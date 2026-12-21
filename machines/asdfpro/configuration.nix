@@ -52,6 +52,12 @@ in
     model = "whisper_large_v3_turbo";
   };
 
+  programs.xdr-boost = {
+    enable = true;
+    autostart = true;
+    signingIdentity = "Apple Development: sandermel94@gmail.com (CAZ2YJQY2U)";
+  };
+
   environment.variables = {
     EDITOR = "nvim";
     # Fix ghostty shell integration: https://github.com/ghostty-org/ghostty/discussions/2832
@@ -125,13 +131,6 @@ in
         RunAtLoad = true;
         StandardOutPath = "/Users/${user}/.ssh/ssh-add.log";
         StandardErrorPath = "/Users/${user}/.ssh/ssh-add.log";
-      };
-    };
-    "xdr-boost" = {
-      serviceConfig = {
-        ProgramArguments = [ "${pkgs.xdr-boost}/bin/xdr-boost" ];
-        KeepAlive = true;
-        ProcessType = "Interactive";
       };
     };
   };

@@ -91,6 +91,7 @@ in
         ../modules/darwin/airband.nix
         ../modules/darwin/blackhole.nix
         ../modules/darwin/hex.nix
+        inputs.xdr-boost.darwinModules.default
       ];
     };
 
@@ -102,6 +103,7 @@ in
         ../modules/darwin/airband.nix
         ../modules/darwin/blackhole.nix
         ../modules/darwin/hex.nix
+        inputs.xdr-boost.darwinModules.default
       ];
     };
   };

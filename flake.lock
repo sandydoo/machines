@@ -956,7 +956,8 @@
         "rex": "rex",
         "systems-linux": "systems-linux",
         "unifi-os-server": "unifi-os-server",
-        "vscode-server": "vscode-server"
+        "vscode-server": "vscode-server",
+        "xdr-boost": "xdr-boost"
       }
     },
     "rust-overlay": {
@@ -1157,6 +1158,26 @@
       "original": {
         "owner": "nix-community",
         "repo": "nixos-vscode-server",
+        "type": "github"
+      }
+    },
+    "xdr-boost": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797854401,
+        "narHash": "sha256-yAg5/yOLKosnM8efxm1Gpa1TtM7Or7cojQi7No/QGi0=",
+        "owner": "sandydoo",
+        "repo": "xdr-boost",
+        "rev": "9ef90728512df7359f77d7f1e3216fbd23d3e2f0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sandydoo",
+        "repo": "xdr-boost",
         "type": "github"
       }
     },
