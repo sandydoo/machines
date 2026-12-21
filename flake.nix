@@ -3,10 +3,12 @@
     extra-substituters = [
       "https://devenv.cachix.org/"
       "https://niri.cachix.org"
+      "https://cache.numtide.com?priority=42"
     ];
     extra-trusted-public-keys = [
       "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
       "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
     ];
   };
 
@@ -32,8 +34,8 @@
 
     neovim-nightly.url = "github:nix-community/neovim-nightly-overlay";
 
-    claude-code.url = "github:sadjow/claude-code-nix";
-    codex-cli.url = "github:sandydoo/codex-cli-nix/fix-zlib";
+    # Do not override nixpkgs: the binary cache only matches their revision.
+    llm-agents.url = "github:numtide/llm-agents.nix";
     pi.url = "github:lukasl-dev/pi.nix";
     pi.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -74,6 +76,7 @@
       overlays = {
         default = import ./overlays;
         darwin = import ./overlays/darwin.nix;
+        llm-agents = import ./overlays/llm-agents.nix { inherit (inputs) llm-agents; };
       };
 
       mkSystem = import ./lib/mkSystem.nix { inherit inputs overlays; };

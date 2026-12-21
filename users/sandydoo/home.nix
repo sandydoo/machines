@@ -40,6 +40,7 @@
 
     # AI
     amp-cli
+    antigravity-cli
     claude-code
     codex
     oh-my-pi

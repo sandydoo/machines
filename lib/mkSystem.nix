@@ -75,8 +75,7 @@ if isDarwin then
       {
         nixpkgs.source = patchedNixpkgs;
         nixpkgs.overlays = [
-          inputs.claude-code.overlays.default
-          inputs.codex-cli.overlays.default
+          overlays.llm-agents
           overlays.default
           overlays.darwin
         ];

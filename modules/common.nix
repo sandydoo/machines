@@ -66,8 +66,7 @@
 
   nixpkgs.config.allowUnsupported = true;
   nixpkgs.overlays = [
-    inputs.claude-code.overlays.default
-    inputs.codex-cli.overlays.default
+    (import "${inputs.self}/overlays/llm-agents.nix" { inherit (inputs) llm-agents; })
     (import "${inputs.self}/overlays")
   ];
 
